@@ -1,0 +1,262 @@
+{
+  "conservative": {
+    "status": "no_action",
+    "turnover_pct": 0.0,
+    "min_trade_cny": 1000.0,
+    "actions": [],
+    "funding_ok": true,
+    "sells_deferred": false,
+    "total_estimated_cost_cny": 0.0,
+    "warnings": []
+  },
+  "balanced": {
+    "status": "no_action",
+    "turnover_pct": 0.0,
+    "min_trade_cny": 1000.0,
+    "actions": [],
+    "funding_ok": true,
+    "sells_deferred": false,
+    "total_estimated_cost_cny": 0.0,
+    "warnings": []
+  },
+  "aggressive": {
+    "status": "no_action",
+    "turnover_pct": 0.0,
+    "min_trade_cny": 1000.0,
+    "actions": [],
+    "funding_ok": true,
+    "sells_deferred": false,
+    "total_estimated_cost_cny": 0.0,
+    "warnings": []
+  },
+  "rebalance_trigger": {
+    "status": "rebalance",
+    "turnover_pct": 13.0,
+    "min_trade_cny": 1000.0,
+    "investable_cash_cny": 0.0,
+    "net_trade_cny": -1000.0,
+    "unallocated_cash_cny": 1000.0,
+    "funding_ok": true,
+    "sells_deferred": false,
+    "actions": [
+      {
+        "code": "510300.SH",
+        "direction": "SELL",
+        "action_class": "再平衡",
+        "trade_cny": -7000.0,
+        "commission_cny": 1.75,
+        "spread_cost_cny": 3.5,
+        "stamp_tax_cny": 0.0,
+        "estimated_cost_cny": 5.25
+      },
+      {
+        "code": "511010.SH",
+        "direction": "BUY",
+        "action_class": "再平衡",
+        "trade_cny": 6000.0,
+        "commission_cny": 1.5,
+        "spread_cost_cny": 3.0,
+        "stamp_tax_cny": 0.0,
+        "estimated_cost_cny": 4.5
+      }
+    ],
+    "execution_plan": {
+      "batch_count": 2,
+      "interval_trading_days": 5,
+      "batches": [
+        {
+          "batch": 1,
+          "after_trading_days": 0,
+          "turnover_pct": 6.5,
+          "actions": [
+            {"code": "510300.SH", "direction": "SELL", "action_class": "再平衡", "trade_cny": -3500.0},
+            {"code": "511010.SH", "direction": "BUY", "action_class": "再平衡", "trade_cny": 3000.0}
+          ]
+        },
+        {
+          "batch": 2,
+          "after_trading_days": 5,
+          "turnover_pct": 6.5,
+          "actions": [
+            {"code": "510300.SH", "direction": "SELL", "action_class": "再平衡", "trade_cny": -3500.0},
+            {"code": "511010.SH", "direction": "BUY", "action_class": "再平衡", "trade_cny": 3000.0}
+          ]
+        }
+      ]
+    },
+    "total_estimated_cost_cny": 9.75,
+    "warnings": ["turnover_exceeds_10pp: 13.0%, split into 2 batches, interval >= 5 trading days"]
+  },
+  "data_missing": {
+    "status": "data_incomplete",
+    "turnover_pct": 0.0,
+    "min_trade_cny": 1000.0,
+    "actions": [],
+    "funding_ok": true,
+    "sells_deferred": false,
+    "total_estimated_cost_cny": 0.0,
+    "warnings": ["511010.SH: target_missing, skipped"]
+  },
+  "dynamic_min_trade": {
+    "status": "no_action",
+    "turnover_pct": 0.0,
+    "min_trade_cny": 2000.0,
+    "actions": [],
+    "funding_ok": true,
+    "sells_deferred": false,
+    "asset_rules": [
+      {"code": "518880.SH", "relative_band_pct": 40.0, "relative_drift_pct": 60.0, "band_triggered": true, "triggered": false}
+    ],
+    "total_estimated_cost_cny": 0.0,
+    "warnings": ["518880.SH: below_min_trade, 1200.0 < 2000.0"]
+  },
+  "small_target_band": {
+    "status": "no_action",
+    "turnover_pct": 0.0,
+    "min_trade_cny": 1000.0,
+    "actions": [],
+    "funding_ok": true,
+    "sells_deferred": false,
+    "asset_rules": [
+      {"code": "518880.SH", "relative_band_pct": 40.0, "relative_drift_pct": 30.0, "band_triggered": false, "triggered": false}
+    ],
+    "total_estimated_cost_cny": 0.0,
+    "warnings": []
+  },
+  "cooldown_block": {
+    "status": "no_action",
+    "turnover_pct": 0.0,
+    "min_trade_cny": 1000.0,
+    "investable_cash_cny": 0.0,
+    "net_trade_cny": 0.0,
+    "unallocated_cash_cny": 0.0,
+    "funding_ok": true,
+    "sells_deferred": false,
+    "actions": [],
+    "asset_rules": [
+      {"code": "510300.SH", "band_triggered": true, "triggered": false, "trading_days_since_rebalance": 10}
+    ],
+    "total_estimated_cost_cny": 0.0,
+    "warnings": [
+      "510300.SH: cooldown_active, 10/20 trading days",
+      "funding_constrained: buys 7000.0 > funding 0.0"
+    ]
+  },
+  "cash_flow_priority": {
+    "status": "rebalance",
+    "turnover_pct": 10.0,
+    "min_trade_cny": 1000.0,
+    "investable_cash_cny": 10000.0,
+    "net_trade_cny": 10000.0,
+    "unallocated_cash_cny": 0.0,
+    "funding_ok": true,
+    "sells_deferred": true,
+    "actions": [
+      {
+        "code": "511010.SH",
+        "direction": "BUY",
+        "action_class": "再平衡",
+        "trade_cny": 10000.0,
+        "commission_cny": 2.5,
+        "spread_cost_cny": 5.0,
+        "stamp_tax_cny": 0.0,
+        "estimated_cost_cny": 7.5
+      }
+    ],
+    "asset_rules": [
+      {"code": "510300.SH", "band_triggered": true, "triggered": false, "drift_pp": 5.0}
+    ],
+    "cash_flow": {
+      "new_cash_cny": 10000.0,
+      "operating_buffer_topup_cny": 0.0,
+      "investable_cash_cny": 10000.0,
+      "asset_allocations": [{"code": "511010.SH", "amount_cny": 10000.0}],
+      "remaining_cash_cny": 0.0,
+      "sells_deferred": true
+    },
+    "total_estimated_cost_cny": 7.5,
+    "warnings": [
+      "510300.SH: cash_flow_sells_deferred",
+      "funding_constrained: buys 14000.0 > funding 10000.0"
+    ]
+  },
+  "small_lot_rounding": {
+    "status": "rebalance",
+    "turnover_pct": 7.19,
+    "min_trade_cny": 1000.0,
+    "capital_scale": "small",
+    "investable_cash_cny": 388.0,
+    "net_trade_cny": 388.0,
+    "unallocated_cash_cny": 0.0,
+    "funding_ok": true,
+    "sells_deferred": true,
+    "actions": [
+      {
+        "code": "510880.SH",
+        "direction": "BUY",
+        "action_class": "再平衡",
+        "trade_cny": 388.0,
+        "lots": 4,
+        "commission_cny": 5.0,
+        "spread_cost_cny": 0.39,
+        "stamp_tax_cny": 0.0,
+        "estimated_cost_cny": 5.39
+      }
+    ],
+    "asset_rules": [
+      {"code": "510880.SH", "band_triggered": true, "triggered": true, "lots": 4, "post_trade_drift_pp": -0.41}
+    ],
+    "cash_flow": {
+      "new_cash_cny": 400.0,
+      "operating_buffer_topup_cny": 12.0,
+      "investable_cash_cny": 388.0,
+      "asset_allocations": [{"code": "510880.SH", "amount_cny": 388.0}],
+      "remaining_cash_cny": 0.0,
+      "sells_deferred": true
+    },
+    "total_estimated_cost_cny": 5.39,
+    "warnings": ["510880.SH: lot_rounding_residual_pp -0.41"]
+  },
+  "physical_gold_subcap": {
+    "status": "no_action",
+    "turnover_pct": 0.0,
+    "min_trade_cny": 1000.0,
+    "actions": [],
+    "funding_ok": true,
+    "sells_deferred": false,
+    "asset_rules": [
+      {
+        "code": "AU9999",
+        "target_pct": 3.0,
+        "current_pct": 3.5,
+        "drift_pp": 0.5,
+        "relative_band_pct": null,
+        "band_triggered": false,
+        "triggered": false,
+        "direction": "HOLD"
+      }
+    ],
+    "total_estimated_cost_cny": 0.0,
+    "warnings": [
+      "AU9999: physical_gold_manual_review, excluded from automated rebalance",
+      "AU9999: physical_gold_over_subcap, 3.5% > 3.0%"
+    ]
+  },
+  "satellite_skip": {
+    "status": "no_action",
+    "turnover_pct": 0.0,
+    "min_trade_cny": 1000.0,
+    "actions": [],
+    "funding_ok": true,
+    "sells_deferred": false,
+    "asset_rules": [
+      {"code": "512880.SH", "band_triggered": true, "triggered": false},
+      {"code": "511010.SH", "band_triggered": true, "triggered": false}
+    ],
+    "total_estimated_cost_cny": 0.0,
+    "warnings": [
+      "512880.SH: satellite_no_weight_rebalance",
+      "511010.SH: satellite_no_weight_rebalance"
+    ]
+  }
+}

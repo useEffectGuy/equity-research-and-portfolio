@@ -1,0 +1,140 @@
+{
+  "drawdown": {
+    "drawdown_8": {
+      "discipline": "long",
+      "measurement_basis": "rolling_peak",
+      "max_drawdown_pct": -8.91,
+      "current_drawdown_pct": -8.91,
+      "strategy_return_pct": -8.0,
+      "trigger": "review",
+      "action_class": null,
+      "recovery_review_allowed": false
+    },
+    "drawdown_12": {
+      "discipline": "long",
+      "measurement_basis": "rolling_peak",
+      "max_drawdown_pct": -13.73,
+      "current_drawdown_pct": -13.73,
+      "strategy_return_pct": -12.0,
+      "trigger": "equity_minus_10pp",
+      "action_class": "风险降档",
+      "recovery_review_allowed": false
+    },
+    "drawdown_20": {
+      "discipline": "long",
+      "measurement_basis": "rolling_peak",
+      "max_drawdown_pct": -22.0,
+      "current_drawdown_pct": -20.0,
+      "strategy_return_pct": -20.0,
+      "trigger": "equity_minus_20pp_pause",
+      "action_class": "风险降档",
+      "recovery_review_allowed": false
+    },
+    "short_drawdown_3": {
+      "discipline": "short",
+      "measurement_basis": "strategy_start",
+      "max_drawdown_pct": -3.96,
+      "current_drawdown_pct": -3.96,
+      "strategy_return_pct": -3.0,
+      "trigger": "review",
+      "action_class": null,
+      "recovery_review_allowed": false
+    },
+    "short_drawdown_5": {
+      "discipline": "short",
+      "measurement_basis": "strategy_start",
+      "max_drawdown_pct": -9.52,
+      "current_drawdown_pct": -9.52,
+      "strategy_return_pct": -5.0,
+      "trigger": "halve_position",
+      "action_class": "风险降档",
+      "recovery_review_allowed": false
+    },
+    "short_drawdown_7": {
+      "discipline": "short",
+      "measurement_basis": "strategy_start",
+      "max_drawdown_pct": -11.43,
+      "current_drawdown_pct": -11.43,
+      "strategy_return_pct": -7.0,
+      "trigger": "liquidate_position",
+      "action_class": "风险降档",
+      "recovery_review_allowed": false
+    },
+    "short_time_stop": {
+      "discipline": "short",
+      "measurement_basis": "strategy_start",
+      "max_drawdown_pct": -0.98,
+      "current_drawdown_pct": -0.98,
+      "strategy_return_pct": 1.0,
+      "trigger": "time_stop_exit",
+      "action_class": "策略终止",
+      "recovery_review_allowed": false
+    },
+    "drawdown_recovery": {
+      "discipline": "long",
+      "measurement_basis": "rolling_peak",
+      "max_drawdown_pct": -13.73,
+      "current_drawdown_pct": -5.88,
+      "strategy_return_pct": -4.0,
+      "trigger": "none",
+      "action_class": null,
+      "recovery_review_allowed": true,
+      "recovery_conditions": {
+        "trading_days_without_new_low_20": true,
+        "equity_valuation_percentile_below_80": true,
+        "quarterly_review_passed": true
+      }
+    },
+    "reserve_layer": {
+      "discipline": "none",
+      "measurement_basis": "none",
+      "max_drawdown_pct": -20.0,
+      "current_drawdown_pct": -20.0,
+      "strategy_return_pct": -20.0,
+      "trigger": "none",
+      "action_class": null,
+      "recovery_review_allowed": false
+    },
+    "cn_horizon_short": {
+      "strategy_horizon": "short",
+      "discipline": "short",
+      "measurement_basis": "strategy_start",
+      "max_drawdown_pct": -3.0,
+      "current_drawdown_pct": -3.0,
+      "strategy_return_pct": -3.0,
+      "trigger": "review",
+      "action_class": null,
+      "recovery_review_allowed": false
+    }
+  },
+  "state": {
+    "rebalance_trigger": {
+      "state": "观察",
+      "max_drift_pp": 7.0,
+      "max_drawdown_pct": null,
+      "discipline": "none",
+      "drawdown_trigger": "none",
+      "action_class": null,
+      "recovery_review_allowed": false
+    },
+    "data_missing": {
+      "state": "观察",
+      "max_drift_pp": 5.0,
+      "max_drawdown_pct": null,
+      "discipline": "none",
+      "drawdown_trigger": "none",
+      "action_class": null,
+      "recovery_review_allowed": false
+    }
+  },
+  "erp": {
+    "without_bond_yield": {
+      "earnings_yield_pct": 8.33,
+      "erp_pct": null
+    },
+    "with_bond_yield_2_5": {
+      "earnings_yield_pct": 8.33,
+      "erp_pct": 5.83
+    }
+  }
+}

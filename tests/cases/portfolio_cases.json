@@ -1,0 +1,259 @@
+{
+  "cases": {
+    "conservative": {
+      "level": "R1",
+      "strategy_horizon": "mid",
+      "account_structure": "single",
+      "data_date": "20261106",
+      "portfolio_value": 100000,
+      "band_abs_pp": 3,
+      "band_rel_pct": 25,
+      "min_trade_cny": 1000,
+      "operating_buffer_cny": 3000,
+      "assets": [
+        {"code": "510300.SH", "name": "沪深300ETF", "class": "equity", "target": 0.20, "value": 20000},
+        {"code": "511010.SH", "name": "国债ETF", "class": "bond", "target": 0.65, "value": 65000},
+        {"code": "518880.SH", "name": "黄金ETF", "class": "commodity", "target": 0.00, "value": 0},
+        {"code": "511990.SH", "name": "货币ETF", "class": "cash", "target": 0.15, "value": 15000}
+      ]
+    },
+    "balanced": {
+      "level": "R3",
+      "strategy_horizon": "mid",
+      "account_structure": "single",
+      "data_date": "20261106",
+      "portfolio_value": 100000,
+      "band_abs_pp": 5,
+      "band_rel_pct": 25,
+      "min_trade_cny": 1000,
+      "operating_buffer_cny": 3000,
+      "assets": [
+        {"code": "510300.SH", "name": "沪深300ETF", "class": "equity", "target": 0.50, "value": 50000},
+        {"code": "511010.SH", "name": "国债ETF", "class": "bond", "target": 0.40, "value": 40000},
+        {"code": "518880.SH", "name": "黄金ETF", "class": "commodity", "target": 0.05, "value": 5000},
+        {"code": "511990.SH", "name": "货币ETF", "class": "cash", "target": 0.05, "value": 5000}
+      ]
+    },
+    "aggressive": {
+      "level": "R5",
+      "strategy_horizon": "long",
+      "account_structure": "single",
+      "data_date": "20261106",
+      "portfolio_value": 100000,
+      "band_abs_pp": 5,
+      "band_rel_pct": 25,
+      "min_trade_cny": 1000,
+      "operating_buffer_cny": 2000,
+      "assets": [
+        {"code": "510300.SH", "name": "沪深300ETF", "class": "equity", "target": 0.80, "value": 80000},
+        {"code": "511010.SH", "name": "国债ETF", "class": "bond", "target": 0.15, "value": 15000},
+        {"code": "518880.SH", "name": "黄金ETF", "class": "commodity", "target": 0.03, "value": 3000},
+        {"code": "511990.SH", "name": "货币ETF", "class": "cash", "target": 0.02, "value": 2000}
+      ]
+    },
+    "rebalance_trigger": {
+      "level": "R3",
+      "strategy_horizon": "mid",
+      "account_structure": "single",
+      "data_date": "20261106",
+      "portfolio_value": 100000,
+      "band_abs_pp": 5,
+      "band_rel_pct": 25,
+      "min_trade_cny": 1000,
+      "operating_buffer_cny": 3000,
+      "assets": [
+        {"code": "510300.SH", "name": "沪深300ETF", "class": "equity", "target": 0.50, "value": 57000},
+        {"code": "511010.SH", "name": "国债ETF", "class": "bond", "target": 0.40, "value": 34000},
+        {"code": "518880.SH", "name": "黄金ETF", "class": "commodity", "target": 0.05, "value": 4500},
+        {"code": "511990.SH", "name": "货币ETF", "class": "cash", "target": 0.05, "value": 4500}
+      ]
+    },
+    "data_missing": {
+      "level": "R3",
+      "strategy_horizon": "mid",
+      "account_structure": "single",
+      "data_date": "20261106",
+      "portfolio_value": 100000,
+      "band_abs_pp": 5,
+      "band_rel_pct": 25,
+      "min_trade_cny": 1000,
+      "operating_buffer_cny": 3000,
+      "assets": [
+        {"code": "510300.SH", "name": "沪深300ETF", "class": "equity", "target": 0.50, "value": 50000},
+        {"code": "511010.SH", "name": "国债ETF", "class": "bond", "target": null, "value": 40000},
+        {"code": "511990.SH", "name": "货币ETF", "class": "cash", "target": 0.05, "value": 10000}
+      ]
+    },
+    "dynamic_min_trade": {
+      "level": "R3",
+      "strategy_horizon": "mid",
+      "account_structure": "single",
+      "data_date": "20261119",
+      "portfolio_value": 200000,
+      "operating_buffer_cny": 6000,
+      "assets": [
+        {"code": "518880.SH", "name": "黄金ETF", "class": "commodity", "target": 0.01, "value": 800},
+        {"code": "511010.SH", "name": "国债ETF", "class": "bond", "target": 0.99, "value": 199200}
+      ]
+    },
+    "small_target_band": {
+      "level": "R3",
+      "strategy_horizon": "mid",
+      "account_structure": "single",
+      "data_date": "20261119",
+      "portfolio_value": 100000,
+      "operating_buffer_cny": 3000,
+      "assets": [
+        {"code": "518880.SH", "name": "黄金ETF", "class": "commodity", "target": 0.05, "value": 3500},
+        {"code": "511010.SH", "name": "国债ETF", "class": "bond", "target": 0.95, "value": 96500}
+      ]
+    },
+    "cooldown_block": {
+      "level": "R3",
+      "strategy_horizon": "mid",
+      "account_structure": "single",
+      "data_date": "20261119",
+      "portfolio_value": 100000,
+      "operating_buffer_cny": 3000,
+      "assets": [
+        {"code": "510300.SH", "name": "沪深300ETF", "class": "equity", "target": 0.50, "value": 57000, "trading_days_since_rebalance": 10},
+        {"code": "511010.SH", "name": "国债ETF", "class": "bond", "target": 0.50, "value": 43000}
+      ]
+    },
+    "cash_flow_priority": {
+      "level": "R3",
+      "strategy_horizon": "mid",
+      "account_structure": "single",
+      "data_date": "20261119",
+      "portfolio_value": 100000,
+      "new_cash_cny": 10000,
+      "operating_buffer_cny": 3000,
+      "assets": [
+        {"code": "510300.SH", "name": "沪深300ETF", "class": "equity", "target": 0.52, "value": 57000},
+        {"code": "511010.SH", "name": "国债ETF", "class": "bond", "target": 0.38, "value": 24000},
+        {"code": "518880.SH", "name": "黄金ETF", "class": "commodity", "target": 0.05, "value": 4500},
+        {"code": "511990.SH", "name": "货币ETF", "class": "cash", "target": 0.05, "value": 4500}
+      ]
+    },
+    "small_lot_rounding": {
+      "level": "R3",
+      "strategy_horizon": "mid",
+      "account_structure": "single",
+      "capital_scale": "小资金",
+      "data_date": "20261119",
+      "portfolio_value": 5400,
+      "new_cash_cny": 400,
+      "operating_buffer_cny": 150,
+      "assets": [
+        {"code": "510880.SH", "name": "红利ETF", "class": "equity", "target": 0.15, "value": 400, "price": 0.97, "lot_size": 100, "instrument_type": "etf"},
+        {"code": "511010.SH", "name": "国债ETF", "class": "bond", "target": 0.45, "value": 2400},
+        {"code": "518880.SH", "name": "黄金ETF", "class": "commodity", "target": 0.05, "value": 300},
+        {"code": "511990.SH", "name": "货币ETF", "class": "cash", "target": 0.35, "value": 1900}
+      ]
+    },
+    "physical_gold_subcap": {
+      "level": "R3",
+      "strategy_horizon": "long",
+      "account_structure": "single",
+      "data_date": "20261202",
+      "portfolio_value": 100000,
+      "operating_buffer_cny": 3000,
+      "assets": [
+        {"code": "AU9999", "name": "上金所黄金现货", "class": "commodity", "instrument_type": "physical_gold", "target": 0.03, "value": 3500, "price": 700, "lot_size": 20},
+        {"code": "511010.SH", "name": "国债ETF", "class": "bond", "target": 0.82, "value": 81500},
+        {"code": "511990.SH", "name": "货币ETF", "class": "cash", "target": 0.15, "value": 15000}
+      ]
+    },
+    "drawdown_8": {
+      "level": "R3",
+      "strategy_horizon": "mid",
+      "account_structure": "single",
+      "data_date": "20261106",
+      "nav": [100, 101, 99, 96, 94, 92, 92]
+    },
+    "drawdown_12": {
+      "level": "R3",
+      "strategy_horizon": "mid",
+      "account_structure": "single",
+      "data_date": "20261106",
+      "nav": [100, 102, 99, 95, 92, 90, 88, 88]
+    },
+    "drawdown_20": {
+      "level": "R3",
+      "strategy_horizon": "long",
+      "account_structure": "single",
+      "data_date": "20261106",
+      "nav": [100, 98, 95, 90, 86, 82, 80, 78, 80]
+    },
+    "short_drawdown_3": {
+      "level": "R3",
+      "strategy_horizon": "short",
+      "account_structure": "single",
+      "data_date": "20261119",
+      "nav": [100, 101, 97]
+    },
+    "short_drawdown_5": {
+      "level": "R3",
+      "strategy_horizon": "short",
+      "account_structure": "single",
+      "data_date": "20261119",
+      "nav": [100, 105, 95]
+    },
+    "short_drawdown_7": {
+      "level": "R3",
+      "strategy_horizon": "long",
+      "account_structure": "core_satellite",
+      "assigned_layer": "satellite",
+      "data_date": "20261119",
+      "nav": [100, 105, 93]
+    },
+    "short_time_stop": {
+      "level": "R3",
+      "strategy_horizon": "ultra_short",
+      "account_structure": "single",
+      "data_date": "20261119",
+      "time_stop_reached": true,
+      "extension_approved": false,
+      "nav": [100, 102, 101]
+    },
+    "drawdown_recovery": {
+      "level": "R3",
+      "strategy_horizon": "long",
+      "account_structure": "core_satellite",
+      "assigned_layer": "core",
+      "data_date": "20261119",
+      "prior_degraded": true,
+      "trading_days_without_new_low": 20,
+      "equity_valuation_percentile": 70,
+      "quarterly_review_passed": true,
+      "nav": [100, 102, 88, 90, 96]
+    },
+    "reserve_layer": {
+      "level": "R3",
+      "strategy_horizon": "long",
+      "account_structure": "core_satellite",
+      "assigned_layer": "reserve",
+      "data_date": "20261119",
+      "nav": [100, 90, 80]
+    },
+    "cn_horizon_short": {
+      "level": "R3",
+      "strategy_horizon": "短期",
+      "account_structure": "single",
+      "data_date": "20261119",
+      "nav": [100, 97]
+    },
+    "satellite_skip": {
+      "level": "R3",
+      "strategy_horizon": "long",
+      "account_structure": "core_satellite",
+      "data_date": "20261119",
+      "portfolio_value": 100000,
+      "operating_buffer_cny": 3000,
+      "assets": [
+        {"code": "512880.SH", "name": "券商ETF", "class": "equity", "target": 0.50, "value": 58000, "assigned_layer": "satellite"},
+        {"code": "511010.SH", "name": "国债ETF", "class": "bond", "target": 0.50, "value": 42000, "assigned_layer": "satellite"}
+      ]
+    }
+  }
+}
