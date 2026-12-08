@@ -3,7 +3,13 @@
 
     python saa_taa.py --level R3 --horizon 长期 --valuation 15 --taa "equity=+3,bond=-3"
 
+这里 horizon 是**配置期限档**（短期 <3 年 / 中期 3—7 年 / 长期 >7 年），
+不是单个策略的“策略期限”（1—3 个月等）。策略期限只决定离场纪律，见 scene-router.md。
+
 输出目标权重区间；TAA 单类偏离 <= ±5pp，硬约束：单类 <= 80%、商品 <= 5%。
+冲突顺序为“估值锚点 > TAA”：估值上限压到基准之下时，最终基准会被压回区间内。
+`taa_requested` 是请求值（已截断 ±5pp），`taa_applied` 是资金闭合后的实际偏离，
+`taa_effective` 是再经估值约束后的最终偏离。
 """
 import argparse
 import json
@@ -65,8 +71,10 @@ def apply_valuation(target, percentile):
             target["equity"]["max"] = min(ASSET_CAPS["equity"], target["equity"]["max"] + 5)
             note = "估值低位：权益上限 +5pp"
         elif p > 90:
-            target["equity"]["max"] = max(target["equity"]["min"], target["equity"]["max"] - 5)
+            target["equity"]["max"] = max(0.0, target["equity"]["max"] - 5)
             target["equity"]["min"] = max(0.0, target["equity"]["min"] - 2)
+            if target["equity"]["min"] > target["equity"]["max"]:
+                target["equity"]["min"] = target["equity"]["max"]
             note = "估值高位：权益上限 -5pp、下限 -2pp"
         elif 80 <= p <= 90:
             note = "估值偏高，不调整，报告需标注"
@@ -76,25 +84,60 @@ def apply_valuation(target, percentile):
 
 
 def apply_taa(base, deltas):
-    """TAA 单类偏离 <= ±5pp；现金吸收差额，保证合计 100%。"""
+    """TAA 单类偏离 <= ±5pp；只能动用现金和负向偏离腾出的额度，保证合计 100%。"""
     adjusted = dict(base)
-    applied = {}
+    requested = {}
     for name, delta in (deltas or {}).items():
         if name not in ASSET_KEYS or name == "cash":
             continue
         value = max(-5.0, min(5.0, float(delta)))
+        requested[name] = value
         adjusted[name] = max(0.0, min(ASSET_CAPS[name], adjusted[name] + value))
-        applied[name] = value
+
+    actual = {name: adjusted[name] - base[name] for name in requested}
+    funding = base["cash"] + sum(-value for value in actual.values() if value < 0)
+    positive = sum(value for value in actual.values() if value > 0)
+    if positive > funding + 1e-9 and positive > 0:
+        scale = funding / positive
+        for name, value in actual.items():
+            if value > 0:
+                actual[name] = value * scale
+                adjusted[name] = base[name] + actual[name]
     cash = 100.0 - sum(adjusted[k] for k in ASSET_KEYS if k != "cash")
     adjusted["cash"] = max(0.0, cash)
-    return adjusted, applied
+    applied = {
+        name: round(value, 4)
+        for name, value in actual.items()
+        if abs(value) > 1e-9
+    }
+    return adjusted, applied, requested
+
+
+def _clamp_to_range(target):
+    """估值约束可能把上限压到基准之下；最终基准不得越出区间，差额由现金吸收。"""
+    for name in ASSET_KEYS:
+        if name == "cash":
+            continue
+        item = target[name]
+        item["base"] = max(item["min"], min(item["max"], item["base"]))
+    non_cash = sum(target[name]["base"] for name in ASSET_KEYS if name != "cash")
+    cash = target["cash"]
+    cash["base"] = round(max(0.0, 100.0 - non_cash), 4)
+    cash["min"] = max(0.0, cash["base"] - 2)
+    cash["max"] = min(100.0, cash["base"] + 2)
 
 
 def build(level, horizon, percentile=None, taa=None):
     base = lookup(level, horizon)
-    target = _range_of(base)
+    taa_base, taa_applied, taa_requested = apply_taa(base, taa)
+    target = _range_of(taa_base)
     valuation_note = apply_valuation(target, percentile)
-    taa_base, taa_applied = apply_taa(base, taa)
+    _clamp_to_range(target)
+    taa_effective = {}
+    for name in taa_applied:
+        delta = round(target[name]["base"] - base[name], 4)
+        if abs(delta) > 1e-9:
+            taa_effective[name] = delta
     return {
         "level": normalize_level(level),
         "horizon": normalize_horizon(horizon),
@@ -102,7 +145,9 @@ def build(level, horizon, percentile=None, taa=None):
         "target": target,
         "valuation_note": valuation_note,
         "taa_base": taa_base,
+        "taa_requested": taa_requested,
         "taa_applied": taa_applied,
+        "taa_effective": taa_effective,
         "conflict_order": ["合规", "流动性", "风险预算", "估值锚点", "TAA", "SAA"],
     }
 

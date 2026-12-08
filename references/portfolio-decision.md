@@ -1,7 +1,7 @@
 # 组合决策引擎：SAA、TAA、风险预算、冲突裁决
 
 ## 1. SAA（战略资产配置）
-查 `assets/matrices/saa-matrix.md`：风险等级 R1—R5 × 期限（短/中/长）→ 权益/债券/商品/现金基础权重。
+查 `assets/matrices/saa-matrix.md`：风险等级 R1—R5 × **配置期限档**（短期 <3 年 / 中期 3—7 年 / 长期 >7 年）→ 权益/债券/商品/现金基础权重。注意这与单个策略的"策略期限"（如 1—3 个月）不是同一个口径，后者只决定离场纪律。
 规则：
 1. 基础权重合计 100%。
 2. 期限越短，权益与商品上限越低；短期档权益不得超过 65%。
@@ -124,14 +124,16 @@ decision:
     cash:   {min: 3, max: 10, base: 5}
   band_abs_pp: 5
   band_rel_pct: 25
+  taa_requested: {equity: 5}              # 请求值（已截断 ±5pp）
+  taa_applied: {equity: 5}                # 资金闭合后的实际值（多项加仓可能按比例缩放）
+  taa_effective: {equity: 3}              # 再经估值约束后的最终偏离
   triggers:
     drawdown_review_pct: 8
-  taa_adjustments: []
   conflicts: []
   unverified: [bond_yield_10y, etf_premium]
   confidence: medium
 ```
-要求：四类合计区间必须能落在 100%（base 合计 = 100）；置信度 high/medium/low 依据数据完备度。
+要求：四类合计区间必须能落在 100%（base 合计 = 100）；`target` 已包含 TAA 与估值约束，不再二次叠加；`taa_requested` 是请求值、`taa_applied` 是资金闭合后实际值、`taa_effective` 是最终偏离；置信度 high/medium/low 依据数据完备度。
 
 ## 7. 决策自检
 - [ ] 权重合计 = 100%，区间不越界（单类 ≤ 80%，商品 ≤ 5%）

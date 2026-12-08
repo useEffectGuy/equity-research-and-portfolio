@@ -310,10 +310,31 @@ def run_decision():
         r = saa_build("R3", "中期", percentile=15)
         expect(r["target"]["equity"]["max"] == 57.0, "估值低位权益上限应为 57%")
 
+    def saa_valuation_high():
+        r = saa_build("R3", "中期", percentile=95)
+        equity = r["target"]["equity"]
+        expect(equity["max"] == 47.0, f"估值高位权益上限应为 47%，实际 {equity['max']}")
+        expect(equity["base"] <= equity["max"], "估值高位基准不应高于上限")
+        expect(abs(sum(v["base"] for v in r["target"].values()) - 100) < 1e-6,
+               "估值约束后目标基准合计应为 100%")
+        expect(r["taa_effective"] == {}, "未请求 TAA 时 taa_effective 应为空，不能混入估值调整")
+
+    def taa_target_reflected():
+        r = saa_build("R3", "中期", taa={"equity": 9})
+        expect(r["target"]["equity"]["base"] == 55.0, "TAA 后权益目标基准应为 55%")
+        expect(r["taa_effective"].get("equity") == 5.0, "TAA 有效偏离应为 5pp")
+
     def taa_clamp():
         r = saa_build("R3", "中期", taa={"equity": 9})
         expect(r["taa_applied"]["equity"] == 5.0, "TAA 单类偏离应被截断到 5pp")
         expect(abs(sum(r["taa_base"].values()) - 100) < 1e-6, "TAA 后权重合计应为 100%")
+
+    def taa_funding_closed():
+        r = saa_build("R3", "中期", taa={"equity": 5, "bond": 5, "commodity": 5})
+        expect(abs(sum(r["taa_base"].values()) - 100) < 1e-6,
+               f"多项 TAA 后权重合计应为 100%，实际 {sum(r['taa_base'].values())}")
+        expect(r["taa_applied"]["equity"] == 2.5,
+               f"现金只够 5pp 时两项加仓应各缩放为 2.5pp，实际 {r['taa_applied']}")
 
     def risk_budget_math():
         weights, cov = [0.5, 0.5], [[0.04, 0.0], [0.0, 0.09]]
@@ -342,7 +363,10 @@ def run_decision():
         ("target_pressure_cost_infeasible", target_pressure_cost_infeasible),
         ("saa_lookup_cn", saa_lookup_cn),
         ("saa_valuation_low", saa_valuation_low),
+        ("saa_valuation_high", saa_valuation_high),
+        ("taa_target_reflected", taa_target_reflected),
         ("taa_clamp", taa_clamp),
+        ("taa_funding_closed", taa_funding_closed),
         ("risk_budget_math", risk_budget_math),
         ("industry_cap", industry_cap),
         ("correlation_merge", correlation_merge),
